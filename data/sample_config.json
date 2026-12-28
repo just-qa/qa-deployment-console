@@ -1,0 +1,8 @@
+{
+  "base_folder": "C:\\Demo\\Packages",
+  "database_name": "demo_staging_db",
+  "packages": [
+    "App Service Pack build_3.07.exe",
+    "App Custom Patch 3.7.exe"
+  ]
+}
