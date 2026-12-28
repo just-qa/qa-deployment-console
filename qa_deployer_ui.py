@@ -1,4 +1,5 @@
 import os
+import sys
 import json
 import threading
 import subprocess
@@ -8,7 +9,7 @@ import tempfile
 os.environ['WEBVIEW2_USER_DATA_FOLDER'] = os.path.join(tempfile.gettempdir(), 'QA_Deployer_WV2')
 os.environ['WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS'] = '--disable-gpu'
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(sys.executable) if getattr(sys, 'frozen', False) else os.path.dirname(os.path.abspath(__file__))
 DEFAULT_BAT = os.path.join(BASE_DIR, 'demo_deploy.bat')
 ENVS = {
     'PROD': os.path.join(BASE_DIR, 'demo_clients', 'PROD'),
