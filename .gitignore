@@ -1,0 +1,9 @@
+dist/
+build/
+__pycache__/
+*.exe
+*.spec
+*.bak
+*.log
+*.pyc
+.env
