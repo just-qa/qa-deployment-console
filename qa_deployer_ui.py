@@ -8,13 +8,13 @@ import tempfile
 os.environ['WEBVIEW2_USER_DATA_FOLDER'] = os.path.join(tempfile.gettempdir(), 'QA_Deployer_WV2')
 os.environ['WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS'] = '--disable-gpu'
 
-BASE_DIR = r'C:\Workspace\qa-deployment-console'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_BAT = os.path.join(BASE_DIR, 'demo_deploy.bat')
 ENVS = {
-    'PROD': r'C:\DemoClients\PROD',
-    'STAGED': r'C:\DemoClients\STAGED',
-    'REG_PROD': r'C:\DemoClients\REGRESSION\PROD',
-    'REG_STAGED': r'C:\DemoClients\REGRESSION\STAGED',
+    'PROD': os.path.join(BASE_DIR, 'demo_clients', 'PROD'),
+    'STAGED': os.path.join(BASE_DIR, 'demo_clients', 'STAGED'),
+    'REG_PROD': os.path.join(BASE_DIR, 'demo_clients', 'REGRESSION', 'PROD'),
+    'REG_STAGED': os.path.join(BASE_DIR, 'demo_clients', 'REGRESSION', 'STAGED'),
 }
 
 HTML_UI = r'''
@@ -693,7 +693,24 @@ class Api:
             self.process.terminate()
             self._emit('[INFO] Deployment stopped by user.')
 
+def ensure_demo():
+    for env in ENVS.values():
+        for name in ('DEMO_CLIENT_A', 'DEMO_CLIENT_B'):
+            d = os.path.join(env, name)
+            os.makedirs(d, exist_ok=True)
+            cfg = os.path.join(d, 'client.json')
+            if not os.path.exists(cfg):
+                with open(cfg, 'w') as f:
+                    json.dump({'client': name, 'database': 'demo_staging_db', 'version': '3.06.0100.01'}, f, indent=2)
+    for n in ('App Service Pack build_3.07.exe', 'App Custom Patch 3.7.exe'):
+        fp = os.path.join(BASE_DIR, n)
+        if not os.path.exists(fp):
+            with open(fp, 'wb') as f:
+                f.write(b'DEMO' * 1024)
+
+
 if __name__ == '__main__':
+    ensure_demo()
     api = Api()
     win = webview.create_window('QA DEPLOYMENT CONSOLE • QA Command Center', html=HTML_UI, js_api=api, width=1180, height=760, min_size=(960, 640))
     api._window = win

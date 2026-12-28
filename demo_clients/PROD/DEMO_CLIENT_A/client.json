@@ -1,0 +1,5 @@
+{
+  "client": "DEMO_CLIENT_A",
+  "database": "demo_staging_db",
+  "version": "3.06.0100.01"
+}
