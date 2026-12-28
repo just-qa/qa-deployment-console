@@ -1,0 +1,9 @@
+[2026-01-01 10:00:00] [INFO ] Running pre-deployment validations...
+[2026-01-01 10:00:01] [OK   ] Current Instance Version: 3.06.0100.01
+[2026-01-01 10:00:01] Database Name   : demo_staging_db
+[2026-01-01 10:00:02] [STEP ] [1/2] Launching SERVICE PACK package...
+[2026-01-01 10:00:20] [OK   ] [1/2] Completed cleanly (0 SQL errors).
+[2026-01-01 10:00:21] [STEP ] [2/2] Launching CUSTOM package...
+[2026-01-01 10:00:40] [WARN ] Object SKIPPED (already exists)
+[2026-01-01 10:00:41] [OK   ] [2/2] Completed cleanly (0 failed).
+[2026-01-01 10:00:41] OVERALL STATUS : CLEAN
